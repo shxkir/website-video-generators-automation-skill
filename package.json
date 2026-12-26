@@ -11,6 +11,7 @@
     "render": "node creative-automation/render.mjs",
     "test": "node scripts/smoke.mjs",
     "preview:video": "node creative-automation/render.mjs examples/brief.json --preview",
+    "voice:preview": "node creative-automation/voice.mjs examples/brief.json preview",
     "video": "node creative-automation/render.mjs examples/brief.json",
     "generate": "npm run build && npm run video"
   },

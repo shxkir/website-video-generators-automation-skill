@@ -8,9 +8,20 @@ Edit one [product brief](examples/brief.json) to build a responsive landing page
 
 ## Claude Code skills
 
-[Browse all 13 skills](ai-skills/README.md) · [Open the skill files](.claude/skills)
+[Browse all 14 skills](ai-skills/README.md) · [Open the skill files](.claude/skills)
 
 Start Claude Code in the project root and try `/company-web Build the sample landing page` or `/company-film Render a social preview`. Both use the shared brief. The full download includes the hidden `.claude/skills` directory, UI/UX search data and Remotion rule files. Optional workflows such as LTX generation and native mobile testing require separate tools.
+
+## Making a video
+
+Use [Remotion](.claude/skills/remotion/SKILL.md) for animation and rendering. The [example film](previews/fieldnote.mp4) is silent and needs no voice account. Use [ElevenLabs](.claude/skills/elevenlabs/SKILL.md) if you want narration. After installing dependencies, try these prompts in Claude Code.
+
+```text
+/remotion Render the sample brief as a 12-second vertical video preview.
+/elevenlabs Preview the narration text locally without generating audio.
+```
+
+Without Claude Code, run `npm run preview:video` and `npm run voice:preview`. The second command prints the script. Speech generation is a separate, potentially paid step described under [Optional copy and audio](#optional-copy-and-audio).
 
 ## Quick start
 

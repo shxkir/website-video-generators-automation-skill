@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / ".claude" / "skills"
 EXPECTED = {
     "artifact-design", "astryx", "chrome-browser", "company-api", "company-film",
-    "company-maintenance", "company-web", "frontend-design", "ltx-video",
+    "company-maintenance", "company-web", "elevenlabs", "frontend-design", "ltx-video",
     "mobile-agent-testers", "remotion", "ui-ux-pro-max", "writing-plans",
 }
 

@@ -1,6 +1,6 @@
 # Claude Code skills
 
-Clone or extract the [full repository](https://github.com/shxkir/website-video-generators/archive/refs/heads/main.zip) and start Claude Code from its root. The 13 project skills live under [`.claude/skills`](../.claude/skills). The dot folder may be hidden in a file browser. Keep it with the project. There is no global installer. See [Claude Code skill discovery](https://code.claude.com/docs/en/skills) for setup and scope.
+Clone or extract the [full repository](https://github.com/shxkir/website-video-generators/archive/refs/heads/main.zip) and start Claude Code from its root. The 14 project skills live under [`.claude/skills`](../.claude/skills). The dot folder may be hidden in a file browser. Keep it with the project. There is no global installer. See [Claude Code skill discovery](https://code.claude.com/docs/en/skills) for setup and scope.
 
 Run `npm ci` once for the website and video tools. For browser checks run `npx playwright install chromium`. The design search and optional copy drafting scripts use Python 3. Install optional services only for the workflows that need them.
 
@@ -11,6 +11,8 @@ In Claude Code, invoke one of these commands with a concrete goal.
 ```text
 /company-web Build a mobile-first page from examples/brief.json and test the CTA.
 /company-film Render a 12-second portrait preview from the sample brief and check its captions.
+/remotion Adjust the entrance timing of the first scene and render a preview.
+/elevenlabs Preview the narration text without calling the speech API.
 /ui-ux-pro-max Audit the palette and keyboard focus in website-automation/site.css.
 /chrome-browser Verify the details link at narrow and desktop widths.
 ```
@@ -25,6 +27,12 @@ These four skills are portable editions of the toolkit workflows. They can opera
 | [/company-film](../.claude/skills/company-film/SKILL.md) | Plan and export campaigns, captions, social copy and optional ElevenLabs narration |
 | [/company-api](../.claude/skills/company-api/SKILL.md) | Check request contracts, event ingestion and error handling in a target app |
 | [/company-maintenance](../.claude/skills/company-maintenance/SKILL.md) | Reproduce defects, add regression tests and check release evidence |
+
+## Voiceover
+
+| Command | Use it for |
+|---|---|
+| [/elevenlabs](../.claude/skills/elevenlabs/SKILL.md) | Preview narration text locally, generate speech with your own authorized voice ID and API key, and check the audio in a Remotion render |
 
 ## Design, development and production
 
