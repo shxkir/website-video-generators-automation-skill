@@ -8,3 +8,7 @@ creative-automation/public/*
 !creative-automation/public/.gitkeep
 draft.json
 __pycache__/
+.claude/settings*.json
+.claude/worktrees/
+.claude/agent-memory/
+*.pyc

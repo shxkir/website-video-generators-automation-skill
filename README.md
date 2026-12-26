@@ -6,6 +6,12 @@ Edit one [product brief](examples/brief.json) to build a responsive landing page
 
 ![Fieldnote demo landing page with animated point terrain](previews/website.png)
 
+## Claude Code skills
+
+[Browse all 13 skills](ai-skills/README.md) · [Open the skill files](.claude/skills)
+
+Start Claude Code in the project root and try `/company-web Build the sample landing page` or `/company-film Render a social preview`. Both use the shared brief. The full download includes the hidden `.claude/skills` directory, UI/UX search data and Remotion rule files. Optional workflows such as LTX generation and native mobile testing require separate tools.
+
 ## Quick start
 
 Install Node.js 22.12+ or 24 with npm. If you downloaded the ZIP, extract it and open a terminal in the folder containing package.json. Otherwise, clone the repository.
