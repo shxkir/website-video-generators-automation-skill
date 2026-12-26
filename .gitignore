@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.*
+*.log
+.DS_Store
+creative-automation/public/*
+!creative-automation/public/.gitkeep
+draft.json
+__pycache__/

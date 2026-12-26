@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:04,000
+Collect every field report in one place.
+
+2
+00:00:04,000 --> 00:00:08,000
+Group related observations as they arrive.
+
+3
+00:00:08,000 --> 00:00:12,000
+Open Fieldnote and plan the next visit.

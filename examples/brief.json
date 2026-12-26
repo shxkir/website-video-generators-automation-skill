@@ -1,0 +1,22 @@
+{
+  "category": "Field intelligence",
+  "figure": "Observation map",
+  "brand": "Fieldnote",
+  "accent": "#baff72",
+  "url": "https://example.com/",
+  "format": "social",
+  "beats": [
+    {
+      "title": "Find the signal.",
+      "caption": "Collect every field report in one place."
+    },
+    {
+      "title": "See what repeats.",
+      "caption": "Group related observations as they arrive."
+    },
+    {
+      "title": "Make the call.",
+      "caption": "Open Fieldnote and plan the next visit."
+    }
+  ]
+}
