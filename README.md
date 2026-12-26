@@ -1,8 +1,8 @@
-# Website & video generators
+# Website & Video Generators Automation Skill
 
 Edit one [product brief](examples/brief.json) to build a responsive landing page and render a short promotional video with captions. The included Fieldnote example runs locally without API keys.
 
-[Download the source ZIP](https://github.com/shxkir/website-video-generators/archive/refs/heads/main.zip) · [View the 12-second sample MP4](previews/fieldnote.mp4) · [Website source](website-automation/main.jsx) · [Video renderer](creative-automation/render.mjs)
+[Download the source ZIP](https://github.com/shxkir/website-video-generators-automation-skill/archive/refs/heads/main.zip) · [View the 12-second sample MP4](previews/fieldnote.mp4) · [Website source](website-automation/main.jsx) · [Video renderer](creative-automation/render.mjs)
 
 ![Fieldnote demo landing page with animated point terrain](previews/website.png)
 
@@ -28,8 +28,8 @@ Without Claude Code, run `npm run preview:video` and `npm run voice:preview`. Th
 Install Node.js 22.12+ or 24 with npm. If you downloaded the ZIP, extract it and open a terminal in the folder containing package.json. Otherwise, clone the repository.
 
 ```sh
-git clone https://github.com/shxkir/website-video-generators.git
-cd website-video-generators
+git clone https://github.com/shxkir/website-video-generators-automation-skill.git
+cd website-video-generators-automation-skill
 ```
 
 Install dependencies and generate both outputs.

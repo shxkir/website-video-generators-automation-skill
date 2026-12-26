@@ -1,6 +1,6 @@
 # Claude Code skills
 
-Clone or extract the [full repository](https://github.com/shxkir/website-video-generators/archive/refs/heads/main.zip) and start Claude Code from its root. The 14 project skills live under [`.claude/skills`](../.claude/skills). The dot folder may be hidden in a file browser. Keep it with the project. There is no global installer. See [Claude Code skill discovery](https://code.claude.com/docs/en/skills) for setup and scope.
+Clone or extract the [full repository](https://github.com/shxkir/website-video-generators-automation-skill/archive/refs/heads/main.zip) and start Claude Code from its root. The 14 project skills live under [`.claude/skills`](../.claude/skills). The dot folder may be hidden in a file browser. Keep it with the project. There is no global installer. See [Claude Code skill discovery](https://code.claude.com/docs/en/skills) for setup and scope.
 
 Run `npm ci` once for the website and video tools. For browser checks run `npx playwright install chromium`. The design search and optional copy drafting scripts use Python 3. Install optional services only for the workflows that need them.
 
