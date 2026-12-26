@@ -1,28 +1,43 @@
 # Website & Video Generators Automation Skill
 
-Edit one [product brief](examples/brief.json) to build a responsive landing page and render a short promotional video with captions. The included Fieldnote example runs locally without API keys.
-
-[Download the source ZIP](https://github.com/shxkir/website-video-generators-automation-skill/archive/refs/heads/main.zip) · [View the 12-second sample MP4](previews/fieldnote.mp4) · [Website source](website-automation/main.jsx) · [Video renderer](creative-automation/render.mjs)
+Generate a promotional video from a prompt or build a responsive website from a product brief.
 
 ## Install Studio in Claude Code
 
-[Download the Studio installer for macOS, Windows and Linux](https://github.com/shxkir/website-video-generators-automation-skill/releases/download/v1.0.0/Studio-Install.zip) · [Inspect the launcher scripts](install/)
-
-With [Claude Code](https://code.claude.com/docs/en/setup) installed, extract the ZIP and open Install-Studio.command on macOS or Install-Studio.cmd on Windows. On Linux run `bash Install-Studio.command`. Accept normal system and Claude prompts. If your system blocks the launcher, use this single command inside a current Claude Code session.
+**1. Install Studio** by pasting this command into [Claude Code](https://code.claude.com/docs/en/setup).
 
 ```text
 /plugin install studio --marketplace shxkir/website-video-generators-automation-skill
 ```
 
-Restart Claude Code or run `/reload-plugins`. Try the installed skills from any project.
+**2. Generate a video.** Restart Claude Code or run `/reload-plugins`, then paste this prompt.
 
 ```text
-/studio:prompt-video Make a portrait ad for Fieldnote. Capture observations, group findings and plan a visit.
+/studio:prompt-video Create a cinematic promotional video for my productivity application.
+```
+
+Replace the sentence after `/studio:prompt-video` with your own brief. Include your app’s name, one real feature, and what you want viewers to do next. The [prompt-video skill](.claude/skills/prompt-video/SKILL.md) produces a three-scene animated MP4, SRT captions, a storyboard, and social copy.
+
+For rendering, use [local setup](#one-prompt-to-a-finished-mp4) with Node.js, Ollama and FFmpeg or a [configured Studio API](automation/README.md) with Node.js and your service credentials. The plugin includes all [15 skills](ai-skills/README.md) and the generator source.
+
+### Other ways to install
+
+From a terminal, use the Claude Code CLI.
+
+```sh
+claude plugin install studio --marketplace shxkir/website-video-generators-automation-skill
+```
+
+[Download the Studio installer for macOS, Windows and Linux](https://github.com/shxkir/website-video-generators-automation-skill/releases/download/v1.0.0/Studio-Install.zip) · [Inspect the launcher scripts](install/)
+
+Extract the ZIP and open Install-Studio.command on macOS or Install-Studio.cmd on Windows. On Linux run `bash Install-Studio.command`. Accept normal system and Claude prompts. [Read the Claude plugin installation guide](https://code.claude.com/docs/en/plugins/install).
+
+### More Studio commands
+
+```text
 /studio:company-web Build and test the Fieldnote landing page.
 /studio:elevenlabs Preview the script for the sample film without sending audio requests.
 ```
-
-The plugin includes 15 skills and the generator source. The installer registers Studio at user scope. A local project still needs Node.js and npm. Hosted rendering requires credentials from your own service operator. [Read the Claude plugin installation guide](https://code.claude.com/docs/en/plugins/install).
 
 ## One prompt to a finished MP4
 
@@ -63,6 +78,10 @@ Use [Remotion](.claude/skills/remotion/SKILL.md) for animation and rendering. Th
 Without Claude Code, run `npm run preview:video` and `npm run voice:preview`. The second command prints the script. Speech generation is a separate, potentially paid step described under [Optional copy and audio](#optional-copy-and-audio).
 
 ## Quick start
+
+Edit one [product brief](examples/brief.json) to build a responsive landing page and render a short promotional video with captions. The included Fieldnote example runs locally without API keys.
+
+[Download the source ZIP](https://github.com/shxkir/website-video-generators-automation-skill/archive/refs/heads/main.zip) · [View the 12-second sample MP4](previews/fieldnote.mp4) · [Website source](website-automation/main.jsx) · [Video renderer](creative-automation/render.mjs)
 
 Install Node.js 22.12+ or 24 with npm. If you downloaded the ZIP, extract it and open a terminal in the folder containing package.json. Otherwise, clone the repository.
 

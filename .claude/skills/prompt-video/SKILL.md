@@ -1,9 +1,17 @@
 ---
 name: prompt-video
-description: Turn a natural language product brief into a three-scene animated MP4, storyboard, social copy and SRT subtitles using the hosted Studio API or a local Ollama and Remotion render.
+description: Use when someone asks for a promotional video, cinematic app ad or product explainer from a text prompt. Turn the brief into a three-scene animated MP4, storyboard, social copy and SRT subtitles using the hosted Studio API or a local Ollama and Remotion render.
 ---
 
 # Generate a campaign from one prompt
+
+Example invocation in Claude Code
+
+```text
+/studio:prompt-video Create a cinematic promotional video for my productivity application.
+```
+
+Use the text after the command as the brief. When the user gives only an app category, create a generic concept draft. Use a neutral label and avoid inventing a brand, features or performance claims. For a cinematic promo, open with a problem, show a concrete action supported by the brief and end with a short invitation. Use the bundled motion graphics template.
 
 Use the supplied product name, facts, audience and action. Default to social. Portrait formats are social and promo. Landscape formats are saas, demo, explainer and brand. Use --preview only for a requested half-size draft.
 

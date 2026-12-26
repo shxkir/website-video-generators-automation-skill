@@ -1,5 +1,23 @@
 # Claude Code skills
 
+## Use the Studio plugin
+
+**1. Install Studio** by pasting this command into [Claude Code](https://code.claude.com/docs/en/setup).
+
+```text
+/plugin install studio --marketplace shxkir/website-video-generators-automation-skill
+```
+
+**2. Generate a video.** Restart Claude Code or run `/reload-plugins`, then paste this prompt.
+
+```text
+/studio:prompt-video Create a cinematic promotional video for my productivity application.
+```
+
+See the [prompt-video skill](../.claude/skills/prompt-video/SKILL.md) and [rendering requirements](../README.md#one-prompt-to-a-finished-mp4). Replace the sample sentence with your own product details.
+
+## Use the project skills in a checkout
+
 Clone or extract the [full repository](https://github.com/shxkir/website-video-generators-automation-skill/archive/refs/heads/main.zip) and start Claude Code from its root. The 15 project skills live under [`.claude/skills`](../.claude/skills). The dot folder may be hidden in a file browser. Keep it with the project. For installation across projects, see the [Studio installer](../README.md#install-studio-in-claude-code). Prefix each installed command with `studio:`, as in `/studio:company-film`. See [Claude Code skill discovery](https://code.claude.com/docs/en/skills) for setup and scope.
 
 Run `npm ci` once for the website and video tools. For browser checks run `npx playwright install chromium`. The design search and optional copy drafting scripts use Python 3. Install optional services only for the workflows that need them.
@@ -9,6 +27,7 @@ Run `npm ci` once for the website and video tools. For browser checks run `npx p
 In Claude Code, invoke one of these commands with a concrete goal.
 
 ```text
+/prompt-video Create a cinematic promotional video for my productivity application.
 /company-web Build a mobile-first page from examples/brief.json and test the CTA.
 /company-film Render a 12-second portrait preview from the sample brief and check its captions.
 /remotion Adjust the entrance timing of the first scene and render a preview.
