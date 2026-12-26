@@ -1,6 +1,5 @@
 """Check the shipped skill collection without invoking a model or an online service."""
 from pathlib import Path
-from tempfile import TemporaryDirectory
 import argparse
 import json
 import re
@@ -13,7 +12,7 @@ SKILLS = ROOT / ".claude" / "skills"
 EXPECTED = {
     "artifact-design", "astryx", "chrome-browser", "company-api", "company-film",
     "company-maintenance", "company-web", "elevenlabs", "frontend-design", "ltx-video",
-    "mobile-agent-testers", "remotion", "ui-ux-pro-max", "writing-plans",
+    "mobile-agent-testers", "prompt-video", "remotion", "ui-ux-pro-max", "writing-plans",
 }
 
 
@@ -23,30 +22,18 @@ def check(condition, reason):
 
 
 def validate_claude():
-    # The CLI's plugin validator can report success with no skills for an
-    # unmanifested directory. Stage the same skill files under a temporary
-    # plugin manifest and require the returned inventory to match exactly.
     check(shutil.which("claude"), "Install Claude Code for --claude validation")
-    with TemporaryDirectory() as tmp:
-        root = Path(tmp)
-        manifest = root / ".claude-plugin" / "plugin.json"
-        manifest.parent.mkdir()
-        manifest.write_text(json.dumps({
-            "name": "generator-skills",
-            "description": "Web and video project skills",
-            "version": "1.0.0",
-            "author": {"name": "shxkir"},
-        }), encoding="utf-8")
-        shutil.copytree(SKILLS, root / "skills", ignore=shutil.ignore_patterns("__pycache__"))
+    for target in [ROOT, ROOT / ".claude-plugin" / "plugin.json"]:
         result = subprocess.run(
-            ["claude", "plugin", "validate", tmp, "--strict", "--json"],
+            ["claude", "plugin", "validate", str(target), "--strict", "--json"],
             capture_output=True, text=True, timeout=45,
         )
         check(result.returncode == 0, result.stderr or result.stdout[:1800])
         report = json.loads(result.stdout)
-        names = {name.split(":")[-1] for name in report["provides"]["skills"]}
-        check(report["success"] and names == EXPECTED, "Unexpected Claude skill inventory")
-        print(f"Claude Code recognized all {len(names)} skills in the validation package.")
+        check(report["success"], "Invalid plugin or marketplace")
+    names = set(report["provides"]["skills"])
+    check(names == {"studio:" + name for name in EXPECTED}, "Unexpected Claude skill inventory")
+    print(f"Claude Code recognized all {len(names)} skills in Studio.")
 
 
 def main():

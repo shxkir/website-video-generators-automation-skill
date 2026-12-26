@@ -36,9 +36,15 @@ for (const f of [
   )
     throw Error("Invalid local asset");
 }
-const out = fs.mkdtempSync(
-  (fs.mkdirSync("dist", { recursive: true }), "dist/film-"),
-);
+fs.mkdirSync("dist", { recursive: true });
+const out = process.env.FILM_OUTPUT_DIR || fs.mkdtempSync("dist/film-");
+if (
+  !/^dist\/film-[a-zA-Z0-9]{6}$/.test(out) ||
+  fs.lstatSync(out).isSymbolicLink() ||
+  fs.existsSync(out + "/campaign.mp4")
+) {
+  throw Error("Expected a fresh render directory");
+}
 const stamp = (s) => new Date(s * 1000).toISOString().slice(11, 19) + ",000";
 fs.writeFileSync(
   out + "/captions.srt",

@@ -3,6 +3,8 @@ name: company-film
 description: Produce a finished ad, social clip, product demo, explainer or brand film from a brief, including optional ElevenLabs voice, captions, social copy and export checks.
 ---
 
+When using the installed Studio plugin and the user wants the bundled generator outside a checkout, run `node "${CLAUDE_PLUGIN_ROOT}/scripts/init-studio.mjs"` in the workspace, enter the new studio-project directory and run `npm ci`. Reuse an existing generator project when present. Leave the plugin cache unchanged.
+
 # Produce a campaign
 
 Read examples/brief.json and creative-automation/render.mjs from the project root. Keep the original brief. Start a new file for a separate campaign. Use only approved product claims and assets.

@@ -3,6 +3,8 @@ name: company-web
 description: Use to turn product facts into this repository's responsive React landing page, or customize the current site's content, motion and accessible layout.
 ---
 
+When using the installed Studio plugin and the user wants the bundled generator outside a checkout, run `node "${CLAUDE_PLUGIN_ROOT}/scripts/init-studio.mjs"` in the workspace, enter the new studio-project directory and run `npm ci`. Reuse an existing generator project when present. Leave the plugin cache unchanged.
+
 # Build the product page
 
 Work from the repository root. Read examples/brief.json, website-automation/main.jsx and website-automation/site.css. Preserve user edits. A brief change also changes the next campaign render. For website-only changes, keep the film copy intact.

@@ -3,6 +3,8 @@ name: remotion
 description: Create and edit videos with Remotion (React-based programmatic video). Use whenever the user wants to generate, animate, or modify a video, motion graphic, intro/outro, social clip, slideshow, kinetic typography, or any frame-driven animation. Triggers on phrases like "make a video", "animate this", "remotion", "motion graphic", "create an intro", "kinetic text", "video from code", or any request to produce video output via code.
 ---
 
+When using the installed Studio plugin and the user wants the bundled generator outside a checkout, run `node "${CLAUDE_PLUGIN_ROOT}/scripts/init-studio.mjs"` in the workspace, enter the new studio-project directory and run `npm ci`. Reuse an existing generator project when present. Leave the plugin cache unchanged.
+
 <objective>
 Help the user build Remotion video projects. Either bootstrap a new Remotion
 project in the current working directory, or modify an existing one. All

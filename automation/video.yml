@@ -1,0 +1,80 @@
+name: Prompt to video
+run-name: "Render #${{ github.run_number }}"
+on:
+  workflow_dispatch:
+    inputs:
+      prompt:
+        description: "Product, audience, key facts and call to action (1–1500 characters)"
+        type: string
+        required: true
+      format:
+        description: "Video format"
+        type: choice
+        options: [social, promo, saas, demo, explainer, brand]
+        default: social
+      preview:
+        description: "Half-size preview"
+        type: boolean
+        default: false
+      narration:
+        description: "Generate paid ElevenLabs narration with the configured voice"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+jobs:
+  video:
+    if: github.event.repository.private && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 22
+      - name: Check request
+        env:
+          VIDEO_PROMPT: ${{ inputs.prompt }}
+          FORMAT: ${{ inputs.format }}
+        run: |
+          node --input-type=module -e 'import {validateInput} from "./scripts/prompt-video.mjs"; validateInput(process.env.VIDEO_PROMPT, process.env.FORMAT)'
+      - name: Prepare renderer and local model
+        run: |
+          set -euo pipefail
+          docker run -d --name planner -p 127.0.0.1:11434:11434 ollama/ollama@sha256:e9bc8a42cd42adeb2b53c7d8d0da89044b8f70e4a77980a6cf8093d0f61a96d0
+          for i in {1..30}; do curl -fsS http://127.0.0.1:11434/api/version && break || sleep 1; done
+          curl -fsS --max-time 360 http://127.0.0.1:11434/api/pull -d '{"name":"qwen3:1.7b","stream":false}' | jq -e '.status=="success"'
+          npm ci --no-fund --no-audit
+          if ! command -v ffprobe; then sudo apt-get update -qq && sudo apt-get install -y ffmpeg; fi
+      - name: Generate storyboard and render
+        env:
+          VIDEO_PROMPT: ${{ inputs.prompt }}
+          FORMAT: ${{ inputs.format }}
+          PREVIEW: ${{ inputs.preview }}
+          NARRATION: ${{ inputs.narration }}
+          LOCAL_MODEL: qwen3:1.7b
+          ELEVENLABS_API_KEY: ${{ inputs.narration && secrets.ELEVENLABS_API_KEY || '' }}
+          VOICE_ID: ${{ inputs.narration && secrets.ELEVENLABS_VOICE_ID || '' }}
+        run: |
+          set -euo pipefail
+          args=(--stdin --format "$FORMAT")
+          if [[ "$PREVIEW" == true ]]; then args+=(--preview); fi
+          if [[ "$NARRATION" == true ]]; then
+            test -n "$VOICE_ID" && test -n "$ELEVENLABS_API_KEY" || { echo "Narration secrets missing"; exit 1; }
+            args+=(--voice-id "$VOICE_ID")
+          fi
+          printf '%s' "$VIDEO_PROMPT" | env -u VIDEO_PROMPT node scripts/prompt-video.mjs "${args[@]}"
+      - name: Verify the MP4 and captions
+        env:
+          PREVIEW: ${{ inputs.preview }}
+        run: node scripts/verify-video.mjs dist/film-*
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: campaign
+          path: dist/film-*/*
+          retention-days: 7
+          if-no-files-found: error
+          compression-level: 0

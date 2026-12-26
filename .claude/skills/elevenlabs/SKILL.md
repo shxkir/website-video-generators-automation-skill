@@ -3,6 +3,8 @@ name: elevenlabs
 description: Preview an ElevenLabs narration script, generate authorized speech from a campaign brief, or add and check the resulting voiceover in a Remotion video.
 ---
 
+When using the installed Studio plugin and the user wants the bundled generator outside a checkout, run `node "${CLAUDE_PLUGIN_ROOT}/scripts/init-studio.mjs"` in the workspace, enter the new studio-project directory and run `npm ci`. Reuse an existing generator project when present. Leave the plugin cache unchanged.
+
 # Narrate a campaign
 
 Work from the generator root. Read creative-automation/voice.mjs and the selected brief. If no brief was supplied, use examples/brief.json for a local script preview.

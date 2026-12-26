@@ -58,7 +58,7 @@ function Beat({ beat, index, brief }) {
             position: "absolute",
             top: 110,
             left: 96,
-            fontSize: 44,
+            fontSize: Math.min(44, 630 / (brief.brand.length + 2)),
             fontWeight: 700,
           }}
         >
@@ -138,8 +138,8 @@ function Beat({ beat, index, brief }) {
             fontFamily: "Georgia, serif",
             fontSize: Math.min(
               155,
-              1880 /
-                Math.max(...beat.title.split(" ").map((s) => s.length), 12),
+              2500 / beat.title.length,
+              1180 / Math.max(...beat.title.split(" ").map((s) => s.length), 7),
             ),
             lineHeight: 1,
             letterSpacing: "-.05em",
@@ -154,7 +154,8 @@ function Beat({ beat, index, brief }) {
             bottom: tall ? 265 : 110,
             left: 96,
             width: tall ? 865 : 800,
-            fontSize: 48,
+            overflowWrap: "anywhere",
+            fontSize: beat.caption.length > 52 ? 40 : 48,
             lineHeight: 1.2,
             opacity: interpolate(t, [0.26, 0.62], [0, 1], clamp),
           }}

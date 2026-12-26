@@ -1,6 +1,6 @@
 # Claude Code skills
 
-Clone or extract the [full repository](https://github.com/shxkir/website-video-generators-automation-skill/archive/refs/heads/main.zip) and start Claude Code from its root. The 14 project skills live under [`.claude/skills`](../.claude/skills). The dot folder may be hidden in a file browser. Keep it with the project. There is no global installer. See [Claude Code skill discovery](https://code.claude.com/docs/en/skills) for setup and scope.
+Clone or extract the [full repository](https://github.com/shxkir/website-video-generators-automation-skill/archive/refs/heads/main.zip) and start Claude Code from its root. The 15 project skills live under [`.claude/skills`](../.claude/skills). The dot folder may be hidden in a file browser. Keep it with the project. For installation across projects, see the [Studio installer](../README.md#install-studio-in-claude-code). Prefix each installed command with `studio:`, as in `/studio:company-film`. See [Claude Code skill discovery](https://code.claude.com/docs/en/skills) for setup and scope.
 
 Run `npm ci` once for the website and video tools. For browser checks run `npx playwright install chromium`. The design search and optional copy drafting scripts use Python 3. Install optional services only for the workflows that need them.
 
@@ -19,10 +19,11 @@ In Claude Code, invoke one of these commands with a concrete goal.
 
 ## Project workflows
 
-These four skills are portable editions of the toolkit workflows. They can operate on this generator or guide work in an application that supplies its own backend and deployment tools.
+These five skills are portable editions of the toolkit workflows. They can operate on this generator or guide work in an application that supplies its own backend and deployment tools.
 
 | Command | Use it for |
 |---|---|
+| [/prompt-video](../.claude/skills/prompt-video/SKILL.md) | Generate a complete motion graphics clip from a text prompt locally or over HTTPS |
 | [/company-web](../.claude/skills/company-web/SKILL.md) | Build a responsive page from a product brief, including GSAP, Framer Motion and WebGL |
 | [/company-film](../.claude/skills/company-film/SKILL.md) | Plan and export campaigns, captions, social copy and optional ElevenLabs narration |
 | [/company-api](../.claude/skills/company-api/SKILL.md) | Check request contracts, event ingestion and error handling in a target app |
@@ -52,7 +53,7 @@ These nine workflows reflect skill calls and supporting guides found in the avai
 
 ## Verification
 
-From the project root run `python3 scripts/check-skills.py` for file, reference, data and search checks. With a recent Claude Code CLI installed, add `--claude` to validate a temporary plugin containing the same skill folders. This checks discovery and metadata locally. It does not send a task to a model. The generator's `npm test` checks the responsive website.
+From the project root run `python3 scripts/check-skills.py` for file, reference, data and search checks. With a recent Claude Code CLI installed, add `--claude` to validate the shipped marketplace and plugin manifests. This checks discovery and metadata locally. It does not send a task to a model. The generator's `npm test` checks the responsive website.
 
 ## Sources and scope
 

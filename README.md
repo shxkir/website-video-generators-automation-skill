@@ -4,11 +4,50 @@ Edit one [product brief](examples/brief.json) to build a responsive landing page
 
 [Download the source ZIP](https://github.com/shxkir/website-video-generators-automation-skill/archive/refs/heads/main.zip) · [View the 12-second sample MP4](previews/fieldnote.mp4) · [Website source](website-automation/main.jsx) · [Video renderer](creative-automation/render.mjs)
 
+## Install Studio in Claude Code
+
+[Download the Studio installer for macOS, Windows and Linux](https://github.com/shxkir/website-video-generators-automation-skill/releases/download/v1.0.0/Studio-Install.zip) · [Inspect the launcher scripts](install/)
+
+With [Claude Code](https://code.claude.com/docs/en/setup) installed, extract the ZIP and open Install-Studio.command on macOS or Install-Studio.cmd on Windows. On Linux run `bash Install-Studio.command`. Accept normal system and Claude prompts. If your system blocks the launcher, use this single command inside a current Claude Code session.
+
+```text
+/plugin install studio --marketplace shxkir/website-video-generators-automation-skill
+```
+
+Restart Claude Code or run `/reload-plugins`. Try the installed skills from any project.
+
+```text
+/studio:prompt-video Make a portrait ad for Fieldnote. Capture observations, group findings and plan a visit.
+/studio:company-web Build and test the Fieldnote landing page.
+/studio:elevenlabs Preview the script for the sample film without sending audio requests.
+```
+
+The plugin includes 15 skills and the generator source. The installer registers Studio at user scope. A local project still needs Node.js and npm. Hosted rendering requires credentials from your own service operator. [Read the Claude plugin installation guide](https://code.claude.com/docs/en/plugins/install).
+
+## One prompt to a finished MP4
+
+For a configured [hosted API](automation/README.md), use Node.js 22.12+ or 24 and the repository client. It submits the prompt, waits for verification and downloads the MP4, SRT captions, storyboard and social text into a new dist/cloud-* folder.
+
+```sh
+npm run cloud:video -- "Introduce Fieldnote. Collect observations, group findings and plan a field visit." --format social
+```
+
+To generate on your computer, follow [Quick start](#quick-start) through npm ci, start Ollama and install FFmpeg. Then run the following commands.
+
+```sh
+ollama pull qwen3:4b-instruct
+npm run prompt -- "Introduce Fieldnote. Collect observations, group findings and plan a field visit." --format social
+```
+
+The model writes three scenes. Remotion animates them with the bundled motion graphics template. Use `--preview` for half resolution. A local render goes into dist/film-*. Run `node scripts/verify-video.mjs dist/film-XXXXXX` with the printed folder to decode the full MP4 and check frames and captions. For a preview set PREVIEW=true. Run `npm run test:video` to check input validation and model retries without network access.
+
+Videos are silent by default. For authorized paid narration, set ELEVENLABS_API_KEY and add `--voice-id YOUR_VOICE_ID` locally, or use `--narration` with a voice-enabled server. Review generated claims before publishing.
+
 ![Fieldnote demo landing page with animated point terrain](previews/website.png)
 
 ## Claude Code skills
 
-[Browse all 14 skills](ai-skills/README.md) · [Open the skill files](.claude/skills)
+[Browse all 15 skills](ai-skills/README.md) · [Open the skill files](.claude/skills)
 
 Start Claude Code in the project root and try `/company-web Build the sample landing page` or `/company-film Render a social preview`. Both use the shared brief. The full download includes the hidden `.claude/skills` directory, UI/UX search data and Remotion rule files. Optional workflows such as LTX generation and native mobile testing require separate tools.
 

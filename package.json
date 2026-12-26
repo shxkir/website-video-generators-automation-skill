@@ -13,7 +13,11 @@
     "preview:video": "node creative-automation/render.mjs examples/brief.json --preview",
     "voice:preview": "node creative-automation/voice.mjs examples/brief.json preview",
     "video": "node creative-automation/render.mjs examples/brief.json",
-    "generate": "npm run build && npm run video"
+    "prompt": "node scripts/prompt-video.mjs",
+    "cloud:video": "node scripts/cloud-video.mjs",
+    "generate": "npm run build && npm run video",
+    "test:video": "node --test scripts/video.test.mjs",
+    "api": "node scripts/video-api.mjs"
   },
   "dependencies": {
     "@remotion/cli": "4.0.551",

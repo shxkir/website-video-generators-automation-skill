@@ -1,0 +1,16 @@
+{
+  "name": "shxkir-studio",
+  "owner": {
+    "name": "shxkir"
+  },
+  "plugins": [
+    {
+      "name": "studio",
+      "source": "./",
+      "description": "Website and video generators, prompt-to-video automation, design references and production skills."
+    }
+  ],
+  "metadata": {
+    "description": "Reusable Claude Code workflows for websites and narrated motion graphics."
+  }
+}
