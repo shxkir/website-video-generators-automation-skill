@@ -1,0 +1,14 @@
+{
+  "brand": "Fieldnote",
+  "accent": "#D6E84A",
+  "ground": "#090C0E",
+  "action": "Book a walkthrough",
+  "scenes": [
+    { "id": "hook",    "seconds": 4,   "title": ["Who is on your", "site right now?"], "voice": "Who is on your site right now?" },
+    { "id": "book",    "seconds": 5,   "title": ["A paper book", "cannot tell you."], "after": ["One live list.", "Always current."], "voice": "A paper book cannot tell you. One live list can." },
+    { "id": "page",    "seconds": 6.5, "title": ["One page", "for every visit."], "voice": "The invite, the briefing and the arrival, on one page." },
+    { "id": "count",   "seconds": 5,   "title": ["They leave.", "The count moves."], "voice": "When they leave, the count changes with them." },
+    { "id": "sites",   "seconds": 4,   "title": ["Every site.", "One view."], "voice": "Every site, in one view." },
+    { "id": "end",     "seconds": 5.5, "title": ["See your", "own site."], "voice": "Fieldnote. Book a walkthrough." }
+  ]
+}

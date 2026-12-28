@@ -18,7 +18,7 @@ See the [prompt-video skill](../.claude/skills/prompt-video/SKILL.md) and [rende
 
 ## Use the project skills in a checkout
 
-Clone or extract the [full repository](https://github.com/shxkir/website-video-generators-automation-skill/archive/refs/heads/main.zip) and start Claude Code from its root. The 17 project skills live under [`.claude/skills`](../.claude/skills). The dot folder may be hidden in a file browser. Keep it with the project. For installation across projects, see the [Studio installer](../README.md#install-studio-in-claude-code). Prefix each installed command with `studio:`, as in `/studio:company-film`. See [Claude Code skill discovery](https://code.claude.com/docs/en/skills) for setup and scope.
+Clone or extract the [full repository](https://github.com/shxkir/website-video-generators-automation-skill/archive/refs/heads/main.zip) and start Claude Code from its root. The 19 project skills live under [`.claude/skills`](../.claude/skills). The dot folder may be hidden in a file browser. Keep it with the project. For installation across projects, see the [Studio installer](../README.md#install-studio-in-claude-code). Prefix each installed command with `studio:`, as in `/studio:company-film`. See [Claude Code skill discovery](https://code.claude.com/docs/en/skills) for setup and scope.
 
 Run `npm ci` once for the website and video tools. For browser checks run `npx playwright install chromium`. The design search and optional copy drafting scripts use Python 3. Install optional services only for the workflows that need them.
 
@@ -47,6 +47,8 @@ These skills are portable editions of the toolkit workflows. Apart from the 3D s
 | [/company-web](../.claude/skills/company-web/SKILL.md) | Build a responsive page from a product brief, including GSAP, Framer Motion and WebGL |
 | [/cinematic-3d-site](../.claude/skills/cinematic-3d-site/SKILL.md) | Build a scroll-driven 3D marketing site from a complete starter: Three.js world, palettes, camera and light scripts, Blender pipeline and visual checks |
 | [/cinematic-3d-rebuild](../.claude/skills/cinematic-3d-rebuild/SKILL.md) | Rebuild an existing website with the 3D starter, keeping its pages, forms, consent, analytics, headers and link previews |
+| [/threejs](../.claude/skills/threejs/SKILL.md) | Three.js reference, from CloudAI-X/threejs-skills (MIT) |
+| [/gsap](../.claude/skills/gsap/SKILL.md) | GSAP and ScrollTrigger reference, GreenSock's official skills (MIT) |
 | [/company-film](../.claude/skills/company-film/SKILL.md) | Plan and export campaigns, captions, social copy and optional ElevenLabs narration |
 | [/company-api](../.claude/skills/company-api/SKILL.md) | Check request contracts, event ingestion and error handling in a target app |
 | [/company-maintenance](../.claude/skills/company-maintenance/SKILL.md) | Reproduce defects, add regression tests and check release evidence |

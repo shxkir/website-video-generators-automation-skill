@@ -1,7 +1,7 @@
 {
   "name": "studio",
   "description": "Build responsive and cinematic 3D websites, and turn prompts into captioned Remotion videos with local or hosted rendering.",
-  "version": "1.4.1",
+  "version": "1.6.0",
   "author": {"name": "shxkir"},
   "repository": "https://github.com/shxkir/website-video-generators-automation-skill",
   "skills": "./.claude/skills/"

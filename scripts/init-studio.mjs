@@ -25,6 +25,15 @@ for (const name of [
   "scripts/verify-video.mjs",
   "scripts/video-api.mjs",
   "scripts/video.test.mjs",
+  "samples/launch-film/Film.jsx",
+  "samples/launch-film/README.md",
+  "samples/launch-film/render.mjs",
+  "samples/launch-film/script.json",
+  "samples/launch-film/scripts/check.mjs",
+  "samples/launch-film/scripts/sound.mjs",
+  "samples/launch-film/public/.gitignore",
+  "samples/launch-film/public/logo.svg",
+  ".claude/skills/cinematic-3d-site/template/public/media/film.mp4",
 ]) {
   const dest = path.join(target, name);
   fs.mkdirSync(path.dirname(dest), { recursive: true });

@@ -20,7 +20,7 @@ Generate a promotional video from a prompt or build a responsive website from a 
 
 Replace the sentence after `/studio:prompt-video` with your own brief. Include your app’s name, one real feature, and what you want viewers to do next. The [prompt-video skill](.claude/skills/prompt-video/SKILL.md) produces a three-scene animated MP4, SRT captions, a storyboard, and social copy.
 
-For rendering, use [local setup](#one-prompt-to-a-finished-mp4) with Node.js, Ollama and FFmpeg or a [configured Studio API](automation/README.md) with Node.js and your service credentials. The plugin includes all [17 skills](ai-skills/README.md) and the generator source.
+For rendering, use [local setup](#one-prompt-to-a-finished-mp4) with Node.js, Ollama and FFmpeg or a [configured Studio API](automation/README.md) with Node.js and your service credentials. The plugin includes all [19 skills](ai-skills/README.md) and the generator source.
 
 ### Other ways to install
 
@@ -64,7 +64,7 @@ Videos are silent by default. For authorized paid narration, set ELEVENLABS_API_
 
 ## Claude Code skills
 
-[Browse all 17 skills](ai-skills/README.md) · [Open the skill files](.claude/skills)
+[Browse all 19 skills](ai-skills/README.md) · [Open the skill files](.claude/skills)
 
 Start Claude Code in the project root and try `/company-web Build the sample landing page` or `/company-film Render a social preview`. Both use the shared brief. The full download includes the hidden `.claude/skills` directory, UI/UX search data and Remotion rule files. Optional workflows such as LTX generation and native mobile testing require separate tools.
 

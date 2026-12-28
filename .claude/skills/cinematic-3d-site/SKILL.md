@@ -91,6 +91,7 @@ who is elsewhere. Do not deploy unless asked to.
 
 ## Works well with
 
+`threejs` for the 3D code, `gsap` for page motion and `ui-ux-pro-max` for design checks.
 `cinematic-3d-rebuild` when there is already a live site to keep.
 `company-web` for turning product facts into pages, `frontend-design` for the
 type and layout of anything new, `remotion` for a longer film from the same

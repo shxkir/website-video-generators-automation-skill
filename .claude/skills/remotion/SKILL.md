@@ -25,6 +25,10 @@ Run `ls` and check `package.json` for `remotion` in dependencies. Three cases:
 - **Non-Remotion project** → ask the user if they want a new Remotion project created in a subfolder (default: `./video/`) or added to the current project.
 - **Empty / scratch dir** → scaffold a fresh project in place.
 
+## A finished example to start from
+
+For a product launch film, start from samples/launch-film. It is in this repository, and `init-studio.mjs` (above) puts it in the generated studio project. Replace its words, screens, logo and footage with the user's own, then run `node samples/launch-film/render.mjs --preview` from the project root. Its README lists what to edit. Never ship its invented company or example data.
+
 ## Step 2 — Scaffold (only if needed)
 
 For a brand-new project, use Remotion's official template:

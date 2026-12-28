@@ -70,6 +70,8 @@ test deployment, and check the site on your own phone.
 /studio:prompt-video Introduce [app]. It helps [who] do [what]. End with [action].
 ```
 
+**Start from a finished film:** [samples/launch-film](samples/launch-film/README.md) renders a 30-second example you can copy.
+
 **A film worth publishing** (custom animation around your real product):
 
 ```text
@@ -81,6 +83,18 @@ Follow the film quality rules. Show me the storyboard and three still frames fir
 1. Approve the storyboard and stills before the full render.
 2. For narration, use `/studio:elevenlabs`. Ask to hear a short sample first and set a spending limit.
 3. Watch the whole render with sound, then again muted on a phone.
+
+## Skills for design, 3D and video
+
+Studio already includes `ui-ux-pro-max`, `frontend-design`, `threejs`, `gsap` and `remotion`.
+Claude picks them up when the task calls for them.
+
+Remotion also publishes [its own skills](https://github.com/remotion-dev/skills). They have no
+open licence to copy them here, so install them from the source:
+
+```sh
+npx skills add remotion-dev/skills
+```
 
 ## 6. Before you share
 
