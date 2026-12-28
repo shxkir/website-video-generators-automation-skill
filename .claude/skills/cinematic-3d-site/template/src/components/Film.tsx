@@ -36,6 +36,7 @@ export function Film({ film }: { film: NonNullable<typeof FILM> }) {
         {!started && (
           <>
             <div className="product-film__stills" aria-hidden>
+              {CHAPTERS.length === 0 && <img src={film.poster} alt="" loading="lazy" width={1600} height={900} data-on />}
               {CHAPTERS.map((c, i) => <img key={c.name} src={c.still} alt="" loading="lazy" width={1600} height={900} data-on={i === at || undefined} />)}
             </div>
             <button className="product-film__play" onClick={() => play()} aria-label={`Play the film, ${film.length}`}>
