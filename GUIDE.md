@@ -3,7 +3,7 @@
 How to go from nothing to a cinematic 3D site or a product film. A good result
 depends on real material from you and on looking at the output before you share it.
 
-Ready-made prompts, scripts are in [samples/](samples/README.md).
+Ready-made prompts and scripts are in [samples/](samples/README.md).
 
 ## 1. Set up once
 

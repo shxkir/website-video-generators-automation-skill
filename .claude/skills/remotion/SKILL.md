@@ -106,7 +106,7 @@ When modifying an existing video:
 </workflow>
 
 <example>
-User: "Make me a 10-second intro video that says 'Welcome to Aiida' with a typewriter effect"
+User: "Make me a 10-second intro video that says 'Welcome to Fieldnote' with a typewriter effect"
 
 1. Read `rules/react-code.md` and `rules/remotion-text-animations.md`
 2. Scaffold if no Remotion project exists: `npx create-video@latest --template=hello-world intro`
