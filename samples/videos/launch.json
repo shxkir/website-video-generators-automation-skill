@@ -1,0 +1,26 @@
+{
+  "category": "Field intelligence",
+  "figure": "Observation map",
+  "brand": "Fieldnote",
+  "accent": "#baff72",
+  "url": "https://example.com/",
+  "format": "social",
+  "beats": [
+    {
+      "title": "Who is on site?",
+      "caption": "A paper book cannot tell you."
+    },
+    {
+      "title": "One page per visit",
+      "caption": "Invite, briefing and arrival in one place."
+    },
+    {
+      "title": "A count you can trust",
+      "caption": "It changes when people arrive and leave."
+    },
+    {
+      "title": "Book a walkthrough",
+      "caption": "See it with your own floors."
+    }
+  ]
+}
