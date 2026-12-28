@@ -10,7 +10,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / ".claude" / "skills"
 EXPECTED = {
-    "artifact-design", "astryx", "chrome-browser", "company-api", "company-film",
+    "artifact-design", "astryx", "chrome-browser", "cinematic-3d-site", "company-api", "company-film",
     "company-maintenance", "company-web", "elevenlabs", "frontend-design", "ltx-video",
     "mobile-agent-testers", "prompt-video", "remotion", "ui-ux-pro-max", "writing-plans",
 }

@@ -1,0 +1,11 @@
+{
+  "name": "Fieldnote",
+  "accent": "#D6E84A",
+  "ground": "#090C0E",
+  "logo": null,
+  "symbol": "brand/symbol.svg",
+  "wordmarkFont": "node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-700-normal.woff",
+  "display": "'Instrument Sans', 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif",
+  "text": "'IBM Plex Sans', 'Segoe UI', Arial, sans-serif",
+  "data": "'IBM Plex Mono', ui-monospace, Menlo, monospace"
+}

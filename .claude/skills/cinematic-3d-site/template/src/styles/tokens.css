@@ -1,0 +1,88 @@
+/* =====================================================================
+   Design tokens. Brand values are in brand.css, which `npm run brand`
+   writes; everything here is derived from them or is structure.
+
+   1. One accent, and it is a signal. It marks the one action, and whatever
+      is live right now. It is never decoration.
+   2. One ground. Panels, scrims, the footer and the dark the world fades to
+      are all exactly `--ground`, so nothing on the site has a seam.
+   3. Status is never the accent, and never colour alone: an icon or a word
+      always says it too.
+   4. Dividers are hairlines. Things are separated by a line, never boxed.
+   ===================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Ground */
+  --ink: var(--ground);
+  --ink-deep: var(--ground);
+  --raise-1: rgba(246, 245, 240, .06);
+  --raise-2: rgba(246, 245, 240, .12);
+  --line: rgba(246, 245, 240, .22);
+  --line-soft: rgba(246, 245, 240, .10);
+  --line-firm: rgba(246, 245, 240, .44);
+
+  /* Type. A warm white and three steps down from it; the last is still 4.5:1. */
+  --on-ink: #F6F5F0;
+  --on-ink-body: #E6E6E1;
+  --on-ink-muted: #C4C7C5;
+  --on-ink-label: #B4B6B2;
+
+  /* Accent: as a fill, as text, as the mark of whatever is live. */
+  --brand-accent: var(--accent);
+  --primary: var(--accent);
+  --primary-hover: var(--accent-hover);
+  --on-primary: var(--on-accent);
+  --accent-text: var(--accent);
+  --live: var(--accent);
+
+  /* Status */
+  --held: #FFA66B;
+  --ok-ink: #6FB894;
+
+  /* Type scale */
+  --mono: var(--sans);
+  --fs-hero: clamp(38px, 5vw, 66px);
+  --fs-display: clamp(30px, 3.4vw, 48px);
+  --fs-card: 20px;
+  --fs-lead: 17px;
+  --fs-body: 16px;
+  --fs-sm: 14px;
+  --fs-xs: 13px;
+  --lh-hero: 1.03;
+  --lh-title: 1.12;
+  --lh-card: 1.25;
+  --lh-body: 1.6;
+  --ls-hero: -.035em;
+  --ls-display: -.03em;
+  --ls-title: -.02em;
+  --w-med: 500;
+  --w-semi: 600;
+
+  /* Space */
+  --s-2: 8px;  --s-3: 12px;  --s-4: 16px;  --s-5: 20px;  --s-6: 24px;  --s-9: 48px;
+
+  /* Grid: sixteen columns inside one page edge. Every line of text starts on
+     column 1, 7 or 12. */
+  --inset: clamp(20px, 3.4vw, 64px);
+  --edge: max(var(--inset), calc((100vw - 1840px) / 2));
+  --grid-max: none;
+  --grid-gutter: 24px;
+  --grid-pad: var(--edge);
+  --measure: 66ch;
+
+  /* Shape */
+  --r-sm: 6px;
+  --r-md: 6px;
+
+  /* Motion */
+  --out-soft: cubic-bezier(.16, 1, .3, 1);
+  --ease-out: cubic-bezier(.2, 0, 0, 1);
+  --ease-entrance: cubic-bezier(0, 0, .28, 1);
+  --dur-1: 120ms;
+  --dur-2: 240ms;
+  --stagger: 65ms;
+}
+
+@media (max-width: 900px) { :root { --grid-gutter: 16px; } }

@@ -1,0 +1,38 @@
+/* The film: a frame on the page's columns, a row of chapters under it. */
+.product-film { margin: 0; min-width: 0; scroll-margin-top: 110px; }
+.product-film__stage { position: relative; isolation: isolate; overflow: hidden; background: #000; aspect-ratio: 16 / 9; width: 100%; max-height: calc(100vh - 210px); max-height: calc(100svh - 210px); }
+.product-film video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.product-film__stage:not(.is-playing) video { visibility: hidden; }
+
+.product-film__stills img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.05); transition: opacity 900ms ease, transform 6s cubic-bezier(.16, 1, .3, 1); }
+.product-film__stills img[data-on] { opacity: 1; transform: none; }
+.product-film__stills::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0, 0, 0, .82) 0%, rgba(0, 0, 0, .34) 24%, rgba(0, 0, 0, 0) 46%); box-shadow: inset 0 0 0 1px var(--line-soft); }
+
+.product-film__play { position: absolute; inset: 0; width: 100%; display: flex; align-items: flex-end; gap: 20px; padding: clamp(18px, 2.4vw, 40px); border: 0; background: none; color: var(--on-ink); cursor: pointer; font: inherit; text-align: left; }
+.product-film__play > span { display: grid; place-items: center; flex: none; width: 104px; height: 64px; background: var(--brand-accent); color: var(--on-primary); clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 12px 100%); transition: clip-path 420ms var(--ease-out), background 200ms; }
+.product-film__play:hover > span { background: var(--primary-hover); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+.product-film__play strong { display: grid; align-content: center; min-height: 64px; font: 600 clamp(18px, 1.5vw, 24px)/1.2 var(--display); letter-spacing: -.02em; }
+.product-film__play small { margin-top: 4px; font: 400 14px/1.3 var(--sans); letter-spacing: 0; color: var(--on-ink-muted); }
+.product-film__play:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: -6px; }
+
+.product-film__chapters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 var(--grid-gutter); margin: 18px 0 0; padding: 0; list-style: none; }
+.product-film__chapters button { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; width: 100%; min-height: 44px; padding: 14px 0 6px; border: 0; background: none; color: var(--on-ink-muted); font: 500 16px/1.4 var(--sans); text-align: left; cursor: pointer; transition: color 200ms; }
+.product-film__chapters button::before { content: ''; position: absolute; inset: 0 0 auto; height: 1px; background: var(--line); }
+.product-film__chapters button:is([data-on], :hover, :focus-visible) { color: var(--on-ink); }
+.product-film__chapters small { font: 400 14px/1.6 var(--data, var(--sans)); color: var(--on-ink-label); }
+.product-film__chapters i { position: absolute; inset: 0 0 auto; height: 2px; background: var(--brand-accent); transform: scaleX(0); transform-origin: 0 50%; }
+.product-film__chapters [data-on] i { animation: chapter 5s linear forwards; }
+.product-film__stage.is-playing ~ .product-film__chapters [data-on] i { animation: none; transform: none; }
+@keyframes chapter { to { transform: none; } }
+@media (max-width: 700px) {
+  .product-film__play { gap: 14px; padding: 14px; }
+  /* The stills are small here and their bright phone screen sits under the
+     label, so the ground behind the words is close to solid. */
+  .product-film__stills::after { background: linear-gradient(0deg, rgba(0, 0, 0, .94) 0%, rgba(0, 0, 0, .86) 34%, rgba(0, 0, 0, 0) 78%); }
+  .product-film__play > span { width: 72px; height: 48px; } .product-film__play strong { min-height: 48px; }
+  .product-film__chapters button { font-size: 14px; } .product-film__chapters small { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-film__stills img, .product-film__play > span { transition: none; transform: none; }
+  .product-film__chapters [data-on] i { animation: none; transform: none; }
+}

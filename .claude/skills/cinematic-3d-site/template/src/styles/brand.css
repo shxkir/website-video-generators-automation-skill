@@ -1,0 +1,14 @@
+/* Written by `npm run brand` from brand.json. Change it there. */
+:root {
+  --accent: #D6E84A;
+  --accent-rgb: 214, 232, 74;
+  --accent-hover: #E0EE75;
+  --on-accent: #171A1C;
+  /* The ground, and the same as channels, so every scrim fades to exactly it. */
+  --ground: #090C0E;
+  --shade: 9, 12, 14;
+  --surface-pop: #15181A;
+  --display: 'Instrument Sans', 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif;
+  --sans: 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif;
+  --data: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+}

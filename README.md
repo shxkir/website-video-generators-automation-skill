@@ -18,7 +18,7 @@ Generate a promotional video from a prompt or build a responsive website from a 
 
 Replace the sentence after `/studio:prompt-video` with your own brief. Include your app’s name, one real feature, and what you want viewers to do next. The [prompt-video skill](.claude/skills/prompt-video/SKILL.md) produces a three-scene animated MP4, SRT captions, a storyboard, and social copy.
 
-For rendering, use [local setup](#one-prompt-to-a-finished-mp4) with Node.js, Ollama and FFmpeg or a [configured Studio API](automation/README.md) with Node.js and your service credentials. The plugin includes all [15 skills](ai-skills/README.md) and the generator source.
+For rendering, use [local setup](#one-prompt-to-a-finished-mp4) with Node.js, Ollama and FFmpeg or a [configured Studio API](automation/README.md) with Node.js and your service credentials. The plugin includes all [16 skills](ai-skills/README.md) and the generator source.
 
 ### Other ways to install
 
@@ -62,9 +62,27 @@ Videos are silent by default. For authorized paid narration, set ELEVENLABS_API_
 
 ## Claude Code skills
 
-[Browse all 15 skills](ai-skills/README.md) · [Open the skill files](.claude/skills)
+[Browse all 16 skills](ai-skills/README.md) · [Open the skill files](.claude/skills)
 
 Start Claude Code in the project root and try `/company-web Build the sample landing page` or `/company-film Render a social preview`. Both use the shared brief. The full download includes the hidden `.claude/skills` directory, UI/UX search data and Remotion rule files. Optional workflows such as LTX generation and native mobile testing require separate tools.
+
+## Making a cinematic 3D site
+
+[cinematic-3d-site](.claude/skills/cinematic-3d-site/SKILL.md) is a complete starter for a scroll-driven 3D website: one continuous Three.js world, a crowd that forms your logo at the end, inner pages, palettes, camera and light scripts, the Blender scripts behind the models, and visual checks.
+
+![Three scenes from the 3D site starter: people arriving at a building site, the building opened floor by floor, and a crowd standing in the shape of the logo](previews/cinematic-3d-site.jpg)
+
+```text
+/studio:cinematic-3d-site Build a 3D site for my company. Here is what it does, our logo and our colours.
+```
+
+To start by hand, without Claude Code:
+
+```bash
+node .claude/skills/cinematic-3d-site/scripts/new-site.mjs ../my-site --name "Acme" --accent "#FF8A4C"
+```
+
+Then follow the `README.md` in the new folder. It needs Node.js 22.12 or newer. Everything in it is original or openly licensed; see its [credits](.claude/skills/cinematic-3d-site/CREDITS.md).
 
 ## Making a video
 

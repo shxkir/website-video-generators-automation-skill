@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1500">
+  <!-- Placeholder mark: a low sun over four ploughed rows. Anything with an
+       id, class or data-part of "accent" is drawn in the accent colour. -->
+  <circle data-part="accent" cx="1000" cy="300" r="300"/>
+  <path d="M700 690H1300L1360 830H640Z"/>
+  <path d="M590 920H1410L1480 1070H520Z"/>
+  <path d="M465 1165H1535L1700 1500H300Z"/>
+  <path d="M0 1500 385 690H560L215 1500Z"/>
+  <path d="M2000 1500 1615 690H1440L1785 1500Z"/>
+</svg>

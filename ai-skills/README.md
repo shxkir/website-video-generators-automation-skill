@@ -18,7 +18,7 @@ See the [prompt-video skill](../.claude/skills/prompt-video/SKILL.md) and [rende
 
 ## Use the project skills in a checkout
 
-Clone or extract the [full repository](https://github.com/shxkir/website-video-generators-automation-skill/archive/refs/heads/main.zip) and start Claude Code from its root. The 15 project skills live under [`.claude/skills`](../.claude/skills). The dot folder may be hidden in a file browser. Keep it with the project. For installation across projects, see the [Studio installer](../README.md#install-studio-in-claude-code). Prefix each installed command with `studio:`, as in `/studio:company-film`. See [Claude Code skill discovery](https://code.claude.com/docs/en/skills) for setup and scope.
+Clone or extract the [full repository](https://github.com/shxkir/website-video-generators-automation-skill/archive/refs/heads/main.zip) and start Claude Code from its root. The 16 project skills live under [`.claude/skills`](../.claude/skills). The dot folder may be hidden in a file browser. Keep it with the project. For installation across projects, see the [Studio installer](../README.md#install-studio-in-claude-code). Prefix each installed command with `studio:`, as in `/studio:company-film`. See [Claude Code skill discovery](https://code.claude.com/docs/en/skills) for setup and scope.
 
 Run `npm ci` once for the website and video tools. For browser checks run `npx playwright install chromium`. The design search and optional copy drafting scripts use Python 3. Install optional services only for the workflows that need them.
 
@@ -29,6 +29,7 @@ In Claude Code, invoke one of these commands with a concrete goal.
 ```text
 /prompt-video Create a cinematic promotional video for my productivity application.
 /company-web Build a mobile-first page from examples/brief.json and test the CTA.
+/cinematic-3d-site Build a scroll-driven 3D site for my freight company, set in a container yard at night.
 /company-film Render a 12-second portrait preview from the sample brief and check its captions.
 /remotion Adjust the entrance timing of the first scene and render a preview.
 /elevenlabs Preview the narration text without calling the speech API.
@@ -38,12 +39,13 @@ In Claude Code, invoke one of these commands with a concrete goal.
 
 ## Project workflows
 
-These five skills are portable editions of the toolkit workflows. They can operate on this generator or guide work in an application that supplies its own backend and deployment tools.
+These skills are portable editions of the toolkit workflows. Apart from the 3D site, which brings its own project, they can operate on this generator or guide work in an application that supplies its own backend and deployment tools.
 
 | Command | Use it for |
 |---|---|
 | [/prompt-video](../.claude/skills/prompt-video/SKILL.md) | Generate a complete motion graphics clip from a text prompt locally or over HTTPS |
 | [/company-web](../.claude/skills/company-web/SKILL.md) | Build a responsive page from a product brief, including GSAP, Framer Motion and WebGL |
+| [/cinematic-3d-site](../.claude/skills/cinematic-3d-site/SKILL.md) | Build a scroll-driven 3D marketing site from a complete starter: Three.js world, palettes, camera and light scripts, Blender pipeline and visual checks |
 | [/company-film](../.claude/skills/company-film/SKILL.md) | Plan and export campaigns, captions, social copy and optional ElevenLabs narration |
 | [/company-api](../.claude/skills/company-api/SKILL.md) | Check request contracts, event ingestion and error handling in a target app |
 | [/company-maintenance](../.claude/skills/company-maintenance/SKILL.md) | Reproduce defects, add regression tests and check release evidence |
@@ -82,4 +84,5 @@ From the project root run `python3 scripts/check-skills.py` for file, reference,
 - [Mobile Agent Testers](https://github.com/pierridotite/mobile-agent-testers) includes its [MIT license](../.claude/skills/mobile-agent-testers/LICENSE.txt).
 - The Remotion guide references [mcp-use](https://github.com/mcp-use/remotion-mcp-app) and [Remotion skills](https://github.com/remotion-dev/skills). See the [mcp-use notice](../.claude/skills/remotion/LICENSE.txt) and [Remotion terms](https://www.remotion.pro/license). The local instructions use this project's Campaign composition.
 - [LTX-2](https://github.com/Lightricks/LTX-2) has separate code and model requirements. The included guide and reference do not include checkpoints.
+- The cinematic 3D site starter is original apart from its people, made from CC0 MakeHuman assets, and its open licence fonts. See its [credits](../.claude/skills/cinematic-3d-site/CREDITS.md).
 - The artifact, Chrome and Astryx workflows are independently written guides. They provide portable instructions without redistributing account-synced plugins, session state or proprietary tools.
