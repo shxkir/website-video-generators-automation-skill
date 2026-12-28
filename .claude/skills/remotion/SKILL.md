@@ -52,6 +52,7 @@ constraints that prevent broken videos.
 Load order:
 
 1. **Always** read `rules/react-code.md` first — entry contract, default export, file structure
+- **For anything to be published**, read `rules/film-quality.md` before storyboarding
 2. Read **`rules/remotion-animations.md`** for any animation work
 3. Read **`rules/remotion-timing.md`** when you need `interpolate`, `spring`, or `Easing`
 4. Read **`rules/remotion-sequencing.md`** when you have multiple scenes

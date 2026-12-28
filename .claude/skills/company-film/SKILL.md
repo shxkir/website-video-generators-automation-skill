@@ -7,6 +7,8 @@ When using the installed Studio plugin and the user wants the bundled generator 
 
 # Produce a campaign
 
+For work that will be published, also follow the film quality rules in the /remotion skill (../remotion/rules/film-quality.md).
+
 Read examples/brief.json and creative-automation/render.mjs from the project root. Keep the original brief. Start a new file for a separate campaign. Use only approved product claims and assets.
 
 1. For optional local drafting, edit a copy of examples/product.json. With Ollama and qwen3:4b-instruct available, run `python3 scripts/brief.py examples/product.json draft.json` using the actual input path and a fresh output path. Compare every draft claim to the source. A hand-written brief also works.

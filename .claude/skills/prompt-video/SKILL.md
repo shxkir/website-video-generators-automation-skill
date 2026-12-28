@@ -5,6 +5,8 @@ description: Use when someone asks for a promotional video, cinematic app ad or 
 
 # Generate a campaign from one prompt
 
+This makes a quick three-scene draft from a bundled template. When the user wants a custom film, their real product on screen or the best quality, use the /remotion skill and its film quality rules instead, and say why.
+
 Example invocation in Claude Code
 
 ```text

@@ -2,6 +2,8 @@
 
 Generate a promotional video from a prompt or build a responsive website from a product brief.
 
+**New here? Follow the [step-by-step guide](GUIDE.md)** from install to a finished 3D site or product film.
+
 ## Install Studio in Claude Code
 
 **1. Install Studio** by pasting this command into [Claude Code](https://code.claude.com/docs/en/setup).
